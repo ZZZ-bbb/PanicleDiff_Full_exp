@@ -6,6 +6,26 @@
 
 本归档包含实验代码、模型配置、指标计算程序和数据集划分。
 
+### 方法示意图
+
+论文图2展示PanicleDiff的整体流程：DINOv2–GMM特征聚类、SDCAA语义分配，以及SAM2提示与回退机制进行掩码精修。
+
+[![PanicleDiff整体流程（论文图2）](assets/readme/panicle_diff_framework.png)](assets/readme/panicle_diff_framework.png)
+
+### 伪标签生成结果
+
+每个数据集展示2组测试集样例，原图与[09中的归档mask](09_Pseudo_Labels/)逐一对应；白色表示稻穗，黑色表示背景。UAVP和RiceP示例来自表三归档，CVRP示例来自表六归档。
+
+| 数据集 | 原图 1 | 伪标签 1 | 原图 2 | 伪标签 2 |
+|---|---|---|---|---|
+| UAVP | <a href="assets/readme/examples/uavp_test_10_11_patch_1280_768.jpg"><img src="assets/readme/examples/uavp_test_10_11_patch_1280_768.jpg" alt="UAVP 原图 10_11_patch_1280_768.jpg" width="170"></a> | <a href="09_Pseudo_Labels/UAVP_test/10_11_patch_1280_768.png"><img src="09_Pseudo_Labels/UAVP_test/10_11_patch_1280_768.png" alt="UAVP 伪标签 10_11_patch_1280_768.jpg" width="170"></a> | <a href="assets/readme/examples/uavp_test_10_03_patch_1792_1536.jpg"><img src="assets/readme/examples/uavp_test_10_03_patch_1792_1536.jpg" alt="UAVP 原图 10_03_patch_1792_1536.jpg" width="170"></a> | <a href="09_Pseudo_Labels/UAVP_test/10_03_patch_1792_1536.png"><img src="09_Pseudo_Labels/UAVP_test/10_03_patch_1792_1536.png" alt="UAVP 伪标签 10_03_patch_1792_1536.jpg" width="170"></a> |
+| RiceP | <a href="assets/readme/examples/ricep_test_JL_IMG_3990_subset_overlap_1_0.jpg"><img src="assets/readme/examples/ricep_test_JL_IMG_3990_subset_overlap_1_0.jpg" alt="RiceP 原图 JL_IMG_3990_subset_overlap_1_0.jpg" width="170"></a> | <a href="09_Pseudo_Labels/RiceP_test/JL_IMG_3990_subset_overlap_1_0.png"><img src="09_Pseudo_Labels/RiceP_test/JL_IMG_3990_subset_overlap_1_0.png" alt="RiceP 伪标签 JL_IMG_3990_subset_overlap_1_0.jpg" width="170"></a> | <a href="assets/readme/examples/ricep_test_2014_0810_080027_subset_overlap_1_1.jpg"><img src="assets/readme/examples/ricep_test_2014_0810_080027_subset_overlap_1_1.jpg" alt="RiceP 原图 2014_0810_080027_subset_overlap_1_1.jpg" width="170"></a> | <a href="09_Pseudo_Labels/RiceP_test/2014_0810_080027_subset_overlap_1_1.png"><img src="09_Pseudo_Labels/RiceP_test/2014_0810_080027_subset_overlap_1_1.png" alt="RiceP 伪标签 2014_0810_080027_subset_overlap_1_1.jpg" width="170"></a> |
+| CVRP | <a href="assets/readme/examples/cvrp_test_T67_21.jpg"><img src="assets/readme/examples/cvrp_test_T67_21.jpg" alt="CVRP 原图 T67_21.jpg" width="170"></a> | <a href="09_Pseudo_Labels/CVRP_test/T67_21.png"><img src="09_Pseudo_Labels/CVRP_test/T67_21.png" alt="CVRP 伪标签 T67_21.jpg" width="170"></a> | <a href="assets/readme/examples/cvrp_test_01252.jpg"><img src="assets/readme/examples/cvrp_test_01252.jpg" alt="CVRP 原图 01252.jpg" width="170"></a> | <a href="09_Pseudo_Labels/CVRP_test/01252.png"><img src="09_Pseudo_Labels/CVRP_test/01252.png" alt="CVRP 伪标签 01252.jpg" width="170"></a> |
+
+点击图片可查看原始文件。
+
+### 仓库目录
+
 | 项目 | 位置 | 内容 |
 |---|---|---|
 | 1. 数据集划分 | [01_Dataset](01_Dataset/) | UAVP、RiceP、CVRP 的训练、验证及测试图片名称TXT |
@@ -15,6 +35,8 @@
 | 5. README | 本文件 | 目录结构、权重下载与来源 |
 | 6. SegFormer 伪标签训练和测试 | [06_SegFormer_Pseudo](06_SegFormer_Pseudo/) | 统一 UAVP/RiceP 配置入口、模型源码、训练/测试/指标 |
 | 7. 表六 SegFormer | [07_Table6_SegFormer](07_Table6_SegFormer/) | 4组模型权重、训练/推理/评估代码、训练与测试图片名称TXT |
+| 8. 逐图指标计算 | [08_Metrics](08_Metrics/) | 逐图IoU、F1、Precision、Recall及算术平均函数 |
+| 9. 伪标签掩码 | [09_Pseudo_Labels](09_Pseudo_Labels/) | UAVP、RiceP、CVRP训练集与测试集的6组mask，共4,476张 |
 
 ### 公开预训练权重
 
@@ -48,6 +70,26 @@ SAM2 checkpoint 必须搭配 `configs/sam2.1/sam2.1_hiera_t.yaml`。数据集划
 
 This archive contains experiment code, model configurations, metric calculation scripts, and dataset splits.
 
+### Method overview
+
+Figure 2 from the manuscript presents the PanicleDiff pipeline: DINOv2–GMM feature clustering, SDCAA semantic assignment, and mask refinement using SAM2 prompts and fallback mechanisms.
+
+[![PanicleDiff pipeline (manuscript Figure 2)](assets/readme/panicle_diff_framework.png)](assets/readme/panicle_diff_framework.png)
+
+### Pseudo-label generation examples
+
+Two test-set examples are shown for each dataset. Each input image is paired with its [archived mask in 09](09_Pseudo_Labels/); white denotes panicles and black denotes background. UAVP and RiceP examples come from the Table 3 archive, while CVRP examples come from the Table 6 archive.
+
+| Dataset | Image 1 | Pseudo-label 1 | Image 2 | Pseudo-label 2 |
+|---|---|---|---|---|
+| UAVP | <a href="assets/readme/examples/uavp_test_10_11_patch_1280_768.jpg"><img src="assets/readme/examples/uavp_test_10_11_patch_1280_768.jpg" alt="UAVP input image 10_11_patch_1280_768.jpg" width="170"></a> | <a href="09_Pseudo_Labels/UAVP_test/10_11_patch_1280_768.png"><img src="09_Pseudo_Labels/UAVP_test/10_11_patch_1280_768.png" alt="UAVP pseudo-label 10_11_patch_1280_768.jpg" width="170"></a> | <a href="assets/readme/examples/uavp_test_10_03_patch_1792_1536.jpg"><img src="assets/readme/examples/uavp_test_10_03_patch_1792_1536.jpg" alt="UAVP input image 10_03_patch_1792_1536.jpg" width="170"></a> | <a href="09_Pseudo_Labels/UAVP_test/10_03_patch_1792_1536.png"><img src="09_Pseudo_Labels/UAVP_test/10_03_patch_1792_1536.png" alt="UAVP pseudo-label 10_03_patch_1792_1536.jpg" width="170"></a> |
+| RiceP | <a href="assets/readme/examples/ricep_test_JL_IMG_3990_subset_overlap_1_0.jpg"><img src="assets/readme/examples/ricep_test_JL_IMG_3990_subset_overlap_1_0.jpg" alt="RiceP input image JL_IMG_3990_subset_overlap_1_0.jpg" width="170"></a> | <a href="09_Pseudo_Labels/RiceP_test/JL_IMG_3990_subset_overlap_1_0.png"><img src="09_Pseudo_Labels/RiceP_test/JL_IMG_3990_subset_overlap_1_0.png" alt="RiceP pseudo-label JL_IMG_3990_subset_overlap_1_0.jpg" width="170"></a> | <a href="assets/readme/examples/ricep_test_2014_0810_080027_subset_overlap_1_1.jpg"><img src="assets/readme/examples/ricep_test_2014_0810_080027_subset_overlap_1_1.jpg" alt="RiceP input image 2014_0810_080027_subset_overlap_1_1.jpg" width="170"></a> | <a href="09_Pseudo_Labels/RiceP_test/2014_0810_080027_subset_overlap_1_1.png"><img src="09_Pseudo_Labels/RiceP_test/2014_0810_080027_subset_overlap_1_1.png" alt="RiceP pseudo-label 2014_0810_080027_subset_overlap_1_1.jpg" width="170"></a> |
+| CVRP | <a href="assets/readme/examples/cvrp_test_T67_21.jpg"><img src="assets/readme/examples/cvrp_test_T67_21.jpg" alt="CVRP input image T67_21.jpg" width="170"></a> | <a href="09_Pseudo_Labels/CVRP_test/T67_21.png"><img src="09_Pseudo_Labels/CVRP_test/T67_21.png" alt="CVRP pseudo-label T67_21.jpg" width="170"></a> | <a href="assets/readme/examples/cvrp_test_01252.jpg"><img src="assets/readme/examples/cvrp_test_01252.jpg" alt="CVRP input image 01252.jpg" width="170"></a> | <a href="09_Pseudo_Labels/CVRP_test/01252.png"><img src="09_Pseudo_Labels/CVRP_test/01252.png" alt="CVRP pseudo-label 01252.jpg" width="170"></a> |
+
+Click an image to view the original file.
+
+### Repository contents
+
 | Item | Location | Contents |
 |---|---|---|
 | 1. Dataset splits | [01_Dataset](01_Dataset/) | TXT files listing training, validation, and test image names for UAVP, RiceP, and CVRP |
@@ -57,6 +99,8 @@ This archive contains experiment code, model configurations, metric calculation 
 | 5. README | This file | Repository structure, checkpoint downloads, and sources |
 | 6. SegFormer pseudo-label training and testing | [06_SegFormer_Pseudo](06_SegFormer_Pseudo/) | Unified configuration entry points for UAVP/RiceP, model source code, training, testing, and metrics |
 | 7. Table 6 SegFormer | [07_Table6_SegFormer](07_Table6_SegFormer/) | Four sets of model checkpoints, training/inference/evaluation code, and TXT files listing training and test image names |
+| 8. Per-image metrics | [08_Metrics](08_Metrics/) | Per-image IoU, F1, precision, recall, and arithmetic-mean functions |
+| 9. Pseudo-label masks | [09_Pseudo_Labels](09_Pseudo_Labels/) | Six training/test mask folders for UAVP, RiceP, and CVRP, containing 4,476 masks |
 
 ### Public pretrained checkpoints
 
