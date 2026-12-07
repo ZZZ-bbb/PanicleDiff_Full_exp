@@ -1,0 +1,4 @@
+assign:
+  strategy: daily-shift-based
+  assignees:
+  - xiexinch

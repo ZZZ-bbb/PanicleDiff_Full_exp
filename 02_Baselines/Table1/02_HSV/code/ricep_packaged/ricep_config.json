@@ -1,0 +1,54 @@
+{
+    "eval_img_dir": "F:\\Rice_seg\\public\\test\\images",
+    "eval_mask_dir": "F:\\Rice_seg\\public\\test\\masks",
+    "output_root": "./EXP1_MATURE_RICE_FG_ONLY_Rice",
+    "eval_size": 512,
+    "num_clusters": 3,
+    "seed": 42,
+    "max_feature_samples": 120000,
+    "sample_per_image": 2500,
+    "resnet_input_size": 512,
+    "dinov2_input_size": 896,
+    "dinov2_model_name": "dinov2_vits14",
+    "selection_metric": "global_IoU",
+    "predict_chunk_rows": 32,
+    "hsv_h_range": [
+        8,
+        38
+    ],
+    "hsv_s_range": [
+        20,
+        255
+    ],
+    "hsv_v_range": [
+        60,
+        255
+    ],
+    "otsu_blur_ksize": 5,
+    "yellow_r_weight": 1.0,
+    "yellow_g_weight": 1.0,
+    "yellow_b_weight": 1.6,
+    "yellow_blur_ksize": 5,
+    "grabcut_iter": 8,
+    "post_use_morphology": true,
+    "post_open_kernel": 3,
+    "post_close_kernel": 5,
+    "post_min_area": 200,
+    "post_fill_holes": true,
+    "overlay_alpha": 0.4,
+    "overlay_pred_color_rgb": [
+        255,
+        0,
+        0
+    ],
+    "overlay_gt_edge": true,
+    "overlay_gt_edge_color_rgb": [
+        0,
+        255,
+        0
+    ],
+    "save_raw_label_mask": true,
+    "save_color_mask": true,
+    "save_best_binary_mask": true,
+    "save_overlay": true
+}

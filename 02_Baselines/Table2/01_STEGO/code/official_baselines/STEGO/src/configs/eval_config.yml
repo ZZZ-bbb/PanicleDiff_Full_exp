@@ -1,0 +1,17 @@
+output_root: '../'
+pytorch_data_dir: '/datadrive/pytorch-data/'
+experiment_name: "cocostuff"
+res: 320
+batch_size: 8
+num_workers: 24
+run_picie: true
+run_crf: true
+run_prediction: true
+dark_mode: true
+use_ddp: false
+model_paths:
+- "../saved_models/cocostuff27_vit_base_5.ckpt"
+hydra:
+  run:
+    dir: "."
+  output_subdir:

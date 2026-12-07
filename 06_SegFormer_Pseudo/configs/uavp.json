@@ -1,0 +1,39 @@
+{
+  "dataset": "UAVP",
+  "train": {
+    "train_img_dir": "../data/UAVP/train/images",
+    "train_pseudo_mask_dir": "../data/UAVP/train/pseudo_masks",
+    "test_img_dir": "../data/UAVP/test/images",
+    "test_mask_dir": "../data/UAVP/test/masks",
+    "img_size": 256,
+    "num_classes": 2,
+    "batch_size": 4,
+    "lr": 0.0001,
+    "epochs": 50,
+    "num_workers": 0,
+    "use_augmentation": true,
+    "mix_precision": true,
+    "save_dir": "../outputs/UAVP/train",
+    "seed": 42
+  },
+  "test": {
+    "test_img_dir": "../data/UAVP/test/images",
+    "test_mask_dir": "../data/UAVP/test/masks",
+    "weight_root": "../outputs/UAVP/train",
+    "save_dir": "../outputs/UAVP/test",
+    "img_size": 256,
+    "num_classes": 2,
+    "batch_size": 1,
+    "num_workers": 0,
+    "use_tta": true,
+    "use_dense_crf": true,
+    "save_pred_mask": true,
+    "crf_iter": 5,
+    "crf_sxy_gaussian": 2,
+    "crf_compat_gaussian": 2,
+    "crf_sxy_bilateral": 50,
+    "crf_srgb_bilateral": 5,
+    "crf_compat_bilateral": 5,
+    "foreground_value": 255
+  }
+}

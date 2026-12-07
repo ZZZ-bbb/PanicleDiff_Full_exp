@@ -1,0 +1,18 @@
+version: 2.1
+setup: true
+orbs:
+  path-filtering: circleci/path-filtering@0.1.2
+workflows:
+  always-run:
+    jobs:
+    - path-filtering/filter:
+        name: check-updated-files
+        mapping: |
+          mmseg/.* lint_only false
+          requirements/.* lint_only false
+          tests/.* lint_only false
+          tools/.* lint_only false
+          configs/.* lint_only false
+          .circleci/.* lint_only false
+        base-revision: main
+        config-path: .circleci/test.yml
